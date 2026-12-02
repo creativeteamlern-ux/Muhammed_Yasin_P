@@ -1,0 +1,1 @@
+Open index.html in a browser after extracting the ZIP. All required assets are local. The contact form opens an email draft; it does not send email automatically. Project artwork is schematic, not actual project photography. Deploy the folder as a static website.
