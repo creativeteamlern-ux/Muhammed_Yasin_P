@@ -162,3 +162,13 @@ html[data-theme=dark] .workflow-list details { margin-bottom: 8px; }
  html{scroll-padding-top:90px}
 }
 @media(max-width:800px){.content > .desktop-nav{display:none!important}}
+
+
+
+
+
+/* Temporarily disable project Explore interaction */
+.project-expand {
+    pointer-events: none !important;
+    cursor: default !important;
+}

@@ -251,3 +251,10 @@ ${data.get('message')}`
 
 
 
+// Temporarily disable all project Explore buttons
+document.addEventListener("click", function (event) {
+    if (event.target.closest(".project-expand")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
+}, true);
