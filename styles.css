@@ -163,12 +163,8 @@ html[data-theme=dark] .workflow-list details { margin-bottom: 8px; }
 }
 @media(max-width:800px){.content > .desktop-nav{display:none!important}}
 
-
-
-
-
-/* Temporarily disable project Explore interaction */
-.project-expand {
-    pointer-events: none !important;
-    cursor: default !important;
-}
+/* Project 05: full CAD image, no cropping; other cards stay unchanged. */
+.projects .robotic-arm-art{position:relative;display:block;padding:0;background:#354252;}
+.projects .robotic-arm-art img{display:block;width:100%;height:100%;object-fit:contain;}
+.projects .robotic-arm-art span{position:absolute;top:8px;left:8px;color:#fff;background:#182331b3;padding:3px 5px;border-radius:4px;}
+.projects .project-expand[aria-disabled="true"]{cursor:default;}

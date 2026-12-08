@@ -179,7 +179,7 @@ if(track){
  const key='portfolio-project-index'; let active=0;
  const target=i=>track.scrollLeft+cards[i].getBoundingClientRect().left-track.getBoundingClientRect().left-(track.clientWidth-cards[i].offsetWidth)/2;
  const go=(i,behavior='smooth')=>{i=Math.max(0,Math.min(cards.length-1,i));track.scrollTo({left:target(i),behavior});};
- cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show project '+(i+1));b.onclick=()=>go(i);dots.append(b);c.querySelector('.project-expand').addEventListener('click',()=>{try{sessionStorage.setItem(key,String(i));sessionStorage.setItem('portfolio-project-position',String(window.scrollY))}catch(e){}});});
+ cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show project '+(i+1));b.onclick=()=>go(i);dots.append(b);c.querySelector('.project-expand').addEventListener('click',event=>{if(event.currentTarget.getAttribute('aria-disabled')==='true'){event.preventDefault();return;}try{sessionStorage.setItem(key,String(i));sessionStorage.setItem('portfolio-project-position',String(window.scrollY))}catch(e){}});});
  function update(){active=cards.reduce((best,c,i)=>Math.abs(target(i)-track.scrollLeft)<Math.abs(target(best)-track.scrollLeft)?i:best,0);[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===active?'true':'false'));}
  function restore(){let i=0;try{i=Number(sessionStorage.getItem(key))||0}catch(e){};go(i,'instant');update();}
  track.addEventListener('scroll',update,{passive:true});track.addEventListener('keydown',e=>{if(e.target===track&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1))}});
@@ -248,13 +248,3 @@ ${data.get('message')}`
 
   syncFavicon();
 })();
-
-
-
-// Temporarily disable all project Explore buttons
-document.addEventListener("click", function (event) {
-    if (event.target.closest(".project-expand")) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-    }
-}, true);
